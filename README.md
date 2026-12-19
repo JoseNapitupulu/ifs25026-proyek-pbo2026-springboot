@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/main/resources/META-INF/resources/icons/dengkelog-mark.png" alt="Logo DengkeLog" width="110" />
+</p>
+
 # DengkeLog
 
 Aplikasi web **Logbook Tangkapan Ikan Danau Toba dari Cerita Pemancing Berbasis AI** berbasis **Java 25 + Spring Boot 4.2.0 + Vaadin 25.3.4 + JDBC PostgreSQL** dengan **integrasi AI** (OpenAI-compatible). Proyek ini dibangun menerapkan **Clean Architecture**, **testing JaCoCo 100%**, **CI/CD Jenkins (8 stage)**, **SonarQube**, **Trivy**, dan **deploy Delcom**.
@@ -30,7 +34,7 @@ Aplikasi web **Logbook Tangkapan Ikan Danau Toba dari Cerita Pemancing Berbasis 
 - Validasi username unik dan panjang password **minimal 8 karakter** saat registrasi maupun ubah password.
 - Password di-hash menggunakan **BCrypt (salted & adaptive)** via `spring-security-crypto` (`BCryptPasswordEncoder`).
 - Sesi bertahan setelah refresh murni di sisi server (`HttpSession` / `DENGKELOGSESSION` dengan `HttpOnly` & `SameSite=Lax`, rotasi session ID saat login, dan `session.invalidate()` saat logout — tanpa cookie UID/UUID klien).
-- Role **ADMIN** dan **USER**, dengan seed admin otomatis dari `ROOT_USERNAME` / `ROOT_PASSWORD`.
+- Role **ADMIN** dan **USER**, dengan seed admin otomatis dari `ROOT_USERNAME` / `ROOT_PASSWORD` serta seed 5 data contoh tangkapan Danau Toba (`ensureSampleData`).
 - Halaman **Profil** (`/profile`): ubah nama lengkap, ubah password, dan unggah foto profil.
 
 ### Logbook Tangkapan Ikan (`/`)
@@ -89,13 +93,13 @@ Proyek menerapkan **Clean Architecture** dengan **Dependency Rule** (`framework`
                           |
             +-------------v-------------+
             |         Use Case          |   AuthUseCase, UserUseCase,
-            |     (business logic)      |   TangkapanUseCase, TangkapanAiUseCase
-            +-------------+-------------+
+            | (business logic, crypto)  |   TangkapanUseCase, TangkapanAiUseCase,
+            +-------------+-------------+   PasswordHasher
                           |
             +-------------v-------------+
             |          Domain           |   Tangkapan, User, Role, MetodeTangkap,
-            |   (model, ports, crypto)  |   Exceptions, IRepository<T, ID>,
-            +---------------------------+   ITangkapanAiService, PasswordHasher
+            |      (model, ports)       |   Exceptions, IRepository<T, ID>,
+            +---------------------------+   ITangkapanAiService
 ```
 
 Prinsip yang diterapkan:
@@ -127,14 +131,13 @@ ifs25026-Project-pbo2026-springboot-Werinho_Rent/
     │   │   ├── config/
     │   │   │   └── AppConfig.java                # Composition root (@Bean, seed admin, /uploads/**)
     │   │   ├── domain/
-    │   │   │   ├── PasswordHasher.java           # BCryptPasswordEncoder (salted & adaptive)
     │   │   │   ├── entity/                       # Tangkapan, User, Role, MetodeTangkap, MetodeFilter,
     │   │   │   │                                 # SortOption, AiGeneratedTangkapan
     │   │   │   ├── exception/                    # DomainException, EntityNotFoundException, ValidationException
     │   │   │   └── repository/                   # IRepository, IUserRepository, ITangkapanRepository,
     │   │   │                                     # ITangkapanAiService
     │   │   ├── usecase/                          # AuthUseCase, UserUseCase, TangkapanUseCase,
-    │   │   │                                     # TangkapanAiUseCase, TangkapanSummary
+    │   │   │                                     # TangkapanAiUseCase, TangkapanSummary, PasswordHasher
     │   │   ├── adapter/
     │   │   │   ├── ai/                           # OpenAiTangkapanService, InMemoryTangkapanAiService
     │   │   │   ├── presenter/                    # TangkapanPresenter
@@ -154,7 +157,10 @@ ifs25026-Project-pbo2026-springboot-Werinho_Rent/
     │       └── META-INF/resources/
     │           ├── robots.txt
     │           ├── styles.css
-    │           └── icons/icon.png
+    │           └── icons/
+    │               ├── dengkelog-mark.png
+    │               ├── icon.png
+    │               └── toba-hero.jpg
     └── test/
         └── java/org/delcom/dengkelog/
             ├── AppTest.java
