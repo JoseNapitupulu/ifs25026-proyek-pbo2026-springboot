@@ -26,7 +26,7 @@ Aplikasi web **Logbook Tangkapan Ikan Danau Toba dari Cerita Pemancing Berbasis 
 - [Troubleshooting](#troubleshooting)
 
 ---
-
+ubah sedikit
 ## Fitur
 
 ### Autentikasi dan Akun
