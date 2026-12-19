@@ -2,7 +2,6 @@ package org.delcom.dengkelog.usecase;
 
 import java.util.List;
 
-import org.delcom.dengkelog.domain.PasswordHasher;
 import org.delcom.dengkelog.domain.entity.User;
 import org.delcom.dengkelog.domain.exception.DomainException;
 import org.delcom.dengkelog.domain.exception.EntityNotFoundException;

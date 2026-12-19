@@ -1,6 +1,5 @@
 package org.delcom.dengkelog.usecase;
 
-import org.delcom.dengkelog.domain.PasswordHasher;
 import org.delcom.dengkelog.domain.entity.Role;
 import org.delcom.dengkelog.domain.entity.User;
 import org.delcom.dengkelog.domain.exception.DomainException;

@@ -154,6 +154,17 @@ public class TangkapanUseCase {
         return new TangkapanSummary(items.size(), totalBerat, rataRata, terberat, pancing, jaring, bubu);
     }
 
+    public void ensureSampleData(int userId) throws DomainException {
+        if (userId <= 0 || !repository.findByUserId(userId).isEmpty()) {
+            return;
+        }
+        add(userId, "Ikan Mas", 1250L, MetodeTangkap.PANCING, "Dermaga Balige", null);
+        add(userId, "Mujair", 450L, MetodeTangkap.PANCING, "Lumban Silintong", null);
+        add(userId, "Pora-pora", 500L, MetodeTangkap.BUBU, "Pantai Pasir Putih Parapat", null);
+        add(userId, "Nila", 850L, MetodeTangkap.JARING, "Perairan Pangururan, Samosir", null);
+        add(userId, "Lele Dumbo", 1600L, MetodeTangkap.BUBU, "Teluk Silalahi", null);
+    }
+
     private String normalizeOptional(String value) {
         if (value == null || value.isBlank()) {
             return null;

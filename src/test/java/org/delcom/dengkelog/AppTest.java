@@ -72,9 +72,13 @@ class AppTest {
         assertNotNull(config.tangkapanPresenter());
         assertNotNull(config.fileStorage(tempDir.resolve("uploads").toString()));
 
-        var runner = config.seedRootAdmin(authUseCase, "admin", "admin");
+        var runner = config.seedRootAdmin(authUseCase, userRepository, tangkapanUseCase, "admin", "admin");
         runner.run(null);
         assertTrue(userRepository.findByUsername("admin").isPresent());
+        assertEquals(5, tangkapanUseCase.listForUser(
+                userRepository.findByUsername("admin").orElseThrow().id(),
+                null, null, null).size());
+        config.seedRootAdmin(authUseCase, userRepository, tangkapanUseCase, "", "admin").run(null);
 
         var webConfigurer = config.uploadResourceConfigurer(tempDir.toString());
         ResourceHandlerRegistry registry = mock(ResourceHandlerRegistry.class);

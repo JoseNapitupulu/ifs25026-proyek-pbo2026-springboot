@@ -1,6 +1,6 @@
 package org.delcom.dengkelog;
 
-import org.delcom.dengkelog.domain.PasswordHasher;
+import org.delcom.dengkelog.usecase.PasswordHasher;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;

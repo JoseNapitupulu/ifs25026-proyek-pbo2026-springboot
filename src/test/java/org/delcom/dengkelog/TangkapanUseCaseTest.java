@@ -5,6 +5,7 @@ import org.delcom.dengkelog.domain.entity.MetodeFilter;
 import org.delcom.dengkelog.domain.entity.MetodeTangkap;
 import org.delcom.dengkelog.domain.entity.SortOption;
 import org.delcom.dengkelog.domain.entity.Tangkapan;
+import org.delcom.dengkelog.domain.exception.DomainException;
 import org.delcom.dengkelog.domain.exception.EntityNotFoundException;
 import org.delcom.dengkelog.domain.exception.ValidationException;
 import org.delcom.dengkelog.usecase.TangkapanSummary;
@@ -137,5 +138,18 @@ class TangkapanUseCaseTest {
         assertEquals(1L, summary.pancingCount());
         assertEquals(1L, summary.jaringCount());
         assertEquals(1L, summary.bubuCount());
+    }
+
+    @Test
+    void ensureSampleDataIsIdempotent() throws DomainException {
+        TangkapanUseCase useCase = new TangkapanUseCase(new InMemoryTangkapanRepository());
+        useCase.ensureSampleData(0);
+        assertEquals(0, useCase.listForUser(1, null, MetodeFilter.ALL, SortOption.NEWEST_FIRST).size());
+
+        useCase.ensureSampleData(1);
+        assertEquals(5, useCase.listForUser(1, null, MetodeFilter.ALL, SortOption.NEWEST_FIRST).size());
+
+        useCase.ensureSampleData(1);
+        assertEquals(5, useCase.listForUser(1, null, MetodeFilter.ALL, SortOption.NEWEST_FIRST).size());
     }
 }

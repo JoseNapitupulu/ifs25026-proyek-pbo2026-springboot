@@ -6,6 +6,7 @@ import org.delcom.dengkelog.adapter.repository.JdbcTangkapanRepository;
 import org.delcom.dengkelog.adapter.repository.JdbcUserRepository;
 import org.delcom.dengkelog.adapter.repository.SchemaInitializer;
 import org.delcom.dengkelog.adapter.storage.FileStorage;
+import org.delcom.dengkelog.domain.entity.User;
 import org.delcom.dengkelog.domain.repository.ITangkapanAiService;
 import org.delcom.dengkelog.domain.repository.ITangkapanRepository;
 import org.delcom.dengkelog.domain.repository.IUserRepository;
@@ -82,9 +83,17 @@ public class AppConfig {
     @Bean
     public ApplicationRunner seedRootAdmin(
             AuthUseCase authUseCase,
+            IUserRepository userRepository,
+            TangkapanUseCase tangkapanUseCase,
             @Value("${app.root-username}") String rootUsername,
             @Value("${app.root-password}") String rootPassword) {
-        return args -> authUseCase.ensureRootAdmin(rootUsername, rootPassword);
+        return args -> {
+            authUseCase.ensureRootAdmin(rootUsername, rootPassword);
+            User root = userRepository.findByUsername(rootUsername.trim()).orElse(null);
+            if (root != null) {
+                tangkapanUseCase.ensureSampleData(root.id());
+            }
+        };
     }
 
     @Bean

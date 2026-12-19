@@ -1,4 +1,4 @@
-package org.delcom.dengkelog.domain;
+package org.delcom.dengkelog.usecase;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
