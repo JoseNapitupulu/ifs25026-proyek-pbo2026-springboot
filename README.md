@@ -191,7 +191,7 @@ ifs25026-proyek-pbo2026-springboot-dengkelog/
 
 ## Skema Database
 
-Dibuat otomatis secara idempoten melalui `SchemaInitializer` (JDBC murni dengan `PreparedStatement`, tanpa ORM):
+Dibuat otomatis secara idempoten melalui `SchemaInitializer` (Menggunakan JDBC):
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (
