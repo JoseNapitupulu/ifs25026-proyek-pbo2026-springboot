@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>org.delcom</groupId>
-    <artifactId>ifs25026-Project-pbo2026-springboot-Werinho_Rent</artifactId>
+    <artifactId>ifs25026-proyek-pbo2026-springboot-dengkelog</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>DengkeLog</name>
     <description>DengkeLog: Logbook Tangkapan Ikan Danau Toba dari Cerita Pemancing Berbasis AI</description>

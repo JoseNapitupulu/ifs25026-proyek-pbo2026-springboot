@@ -113,7 +113,7 @@ Prinsip yang diterapkan:
 ## Struktur Proyek
 
 ```text
-ifs25026-Project-pbo2026-springboot-Werinho_Rent/
+ifs25026-proyek-pbo2026-springboot-dengkelog/
 ├── pom.xml
 ├── Jenkinsfile
 ├── sonar-project.properties
@@ -250,7 +250,7 @@ APP_PORT=8080
 DB_CONNECTION=pgsql
 DB_HOST=localhost
 DB_PORT=5432
-DB_DATABASE=pbo2026_tangkaptoba
+DB_DATABASE=proyek_pbo2026_dengkelog
 DB_USERNAME=postgres
 DB_PASSWORD=postgres
 

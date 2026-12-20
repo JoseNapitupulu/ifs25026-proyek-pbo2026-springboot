@@ -50,7 +50,7 @@ class AppTest {
     @Test
     void wiresCoreComponentsWithH2(@TempDir Path tempDir) throws Exception {
         DataSource dataSource = new DriverManagerDataSource(
-                "jdbc:h2:mem:dengke_app_" + System.nanoTime() + ";DB_CLOSE_DELAY=-1", "sa", "");
+                "jdbc:h2:mem:dengke_app_" + System.nanoTime() + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1", "sa", "");
         AppConfig config = new AppConfig();
 
         var userRepository = config.userRepository(dataSource);
@@ -187,14 +187,31 @@ class AppTest {
         authUseCase.ensureRootAdmin("admin", "secret");
         LoginController controller = new LoginController(authUseCase);
 
-        var page = controller.loginPage();
+        HttpServletRequest request = mock(HttpServletRequest.class);
+        var page = controller.loginPage(request);
         assertEquals(HttpStatus.OK, page.getStatusCode());
         assertTrue(page.getBody().contains("<html lang=\"id\">"));
         assertTrue(page.getBody().contains("<main>"));
         assertTrue(page.getBody().contains("id=\"login-username\""));
 
-        HttpServletRequest request = mock(HttpServletRequest.class);
         HttpSession session = mock(HttpSession.class);
+        when(request.getSession(false)).thenReturn(session);
+        when(session.getAttribute(org.delcom.dengkelog.framework.auth.AuthSession.LOGGED_OUT_KEY))
+                .thenReturn(Boolean.TRUE);
+        assertEquals(HttpStatus.OK, controller.loginPage(request).getStatusCode());
+
+        when(session.getAttribute(org.delcom.dengkelog.framework.auth.AuthSession.LOGGED_OUT_KEY))
+                .thenReturn(null);
+        when(session.getAttribute(org.delcom.dengkelog.framework.auth.AuthSession.USER_ID_KEY))
+                .thenReturn(null);
+        assertEquals(HttpStatus.OK, controller.loginPage(request).getStatusCode());
+
+        when(session.getAttribute(org.delcom.dengkelog.framework.auth.AuthSession.USER_ID_KEY))
+                .thenReturn(1);
+        var redirected = controller.loginPage(request);
+        assertEquals(HttpStatus.FOUND, redirected.getStatusCode());
+        assertEquals("/", redirected.getHeaders().getLocation().toString());
+
         when(request.getSession(true)).thenReturn(session);
 
         var failed = controller.submitLogin("admin", "salah", request);

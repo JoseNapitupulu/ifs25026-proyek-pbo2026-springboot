@@ -32,7 +32,15 @@ public class LoginController {
     }
 
     @GetMapping(value = "/login", produces = MediaType.TEXT_HTML_VALUE)
-    public ResponseEntity<String> loginPage() {
+    public ResponseEntity<String> loginPage(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null
+                && !Boolean.TRUE.equals(session.getAttribute(AuthSession.LOGGED_OUT_KEY))
+                && session.getAttribute(AuthSession.USER_ID_KEY) != null) {
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .location(URI.create("/"))
+                    .build();
+        }
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("text/html;charset=UTF-8"))
                 .body(renderHtml(null, ""));

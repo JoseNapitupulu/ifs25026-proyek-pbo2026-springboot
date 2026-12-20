@@ -31,7 +31,7 @@ class JdbcRepositoryTest {
     @BeforeEach
     void setUp() {
         DataSource dataSource = new DriverManagerDataSource(
-                "jdbc:h2:mem:dengke_" + System.nanoTime() + ";DB_CLOSE_DELAY=-1", "sa", "");
+                "jdbc:h2:mem:dengke_" + System.nanoTime() + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1", "sa", "");
         SchemaInitializer.initialize(dataSource);
         userRepository = new JdbcUserRepository(dataSource);
         tangkapanRepository = new JdbcTangkapanRepository(dataSource);

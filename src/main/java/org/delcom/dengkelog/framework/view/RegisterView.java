@@ -1,6 +1,8 @@
 package org.delcom.dengkelog.framework.view;
 
 import org.delcom.dengkelog.domain.exception.DomainException;
+import org.delcom.dengkelog.domain.repository.IUserRepository;
+import org.delcom.dengkelog.framework.auth.AuthSession;
 import org.delcom.dengkelog.usecase.AuthUseCase;
 
 import com.vaadin.flow.component.UI;
@@ -22,14 +24,17 @@ import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.Autocomplete;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 @Route("register")
 @PageTitle("Daftar - DengkeLog")
-public class RegisterView extends VerticalLayout {
+public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
 
     private final AuthUseCase authUseCase;
+    private final IUserRepository userRepository;
 
     private final TextField fullName = new TextField("Nama Lengkap");
     private final TextField username = new TextField("Username");
@@ -37,8 +42,9 @@ public class RegisterView extends VerticalLayout {
     private final Button submitButton = new Button("Daftar");
     private final ProgressBar progress = new ProgressBar();
 
-    public RegisterView(AuthUseCase authUseCase) {
+    public RegisterView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.authUseCase = authUseCase;
+        this.userRepository = userRepository;
 
         addClassName("dengke-auth-page");
         setSizeFull();
@@ -111,6 +117,13 @@ public class RegisterView extends VerticalLayout {
         add(new Main(wrapper));
 
         submitButton.addClickListener(event -> doRegister());
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        if (AuthSession.currentUser(userRepository) != null) {
+            event.forwardTo(TangkapanView.class);
+        }
     }
 
     private void doRegister() {
